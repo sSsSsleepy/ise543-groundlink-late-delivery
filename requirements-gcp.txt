@@ -1,0 +1,7 @@
+# Submitting the Vertex AI pipelines and running the helper scripts in pipelines/ from your own machine.
+# (The pipeline steps themselves run in the container image built from docker/.)
+-r requirements.txt
+kfp==2.18.3
+google-cloud-aiplatform==1.165.1
+google-cloud-storage==3.17.2
+gcsfs==2026.10.1

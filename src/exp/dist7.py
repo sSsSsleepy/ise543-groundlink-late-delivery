@@ -1,0 +1,130 @@
+"""Normal + Gamma noise model for transit hours.
+
+actual = B * (1 + g) + D,   g ~ N(0, c^2),   D ~ Gamma(shape = delta / theta, scale = theta)
+B = b1 * (P - p0)  (transit part),  delta = mu_hat - B  (expected delay hours),  mu_hat from the additive WLS model.
+P(late) = P(B*g + D > P - B), evaluated by integrating the normal tail over quantile nodes of the gamma delay.
+"""
+import os as _os  # project root = the repository folder (set GL_ROOT to use another location)
+ROOT = (_os.environ.get("GL_ROOT") or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))).replace("\\", "/").rstrip("/") + "/"
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import nnls
+from scipy.special import gammaincinv, ndtr
+from sklearn.linear_model import Ridge
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from groundlink.evaluate import forward_chaining, summarize, week_blocks  # noqa: E402
+
+pd.set_option("display.width", 260)
+C = ROOT + "out/cache/"
+OUT = ROOT + "out/preds/"
+X = pd.read_parquet(C + "Xtr.parquet")
+meta = pd.read_parquet(C + "meta_tr.parquet")
+a = meta.actual_h.to_numpy()
+y = meta.LateDelivery.to_numpy()
+P = meta.PlannedTransitHours.to_numpy(dtype=float)
+t = meta.ScheduledDispatchDateTime
+hol = (meta.HolidayDemandPeriod == 1).to_numpy()
+SCHEMES = {"wb": list(week_blocks(t)), "fc": list(forward_chaining(t))}
+wt = 1.0 / (40.35 + (0.0923 * P) ** 2)
+
+
+def dm(cols, drop_first=True):
+    return pd.get_dummies(X[cols], dtype=float, drop_first=drop_first)
+
+
+def h(s, k):
+    return np.maximum(s - k, 0.0)
+
+
+def std(Z):
+    Z = Z.astype(float)
+    return ((Z - Z.mean()) / Z.std().replace(0, 1)).to_numpy()
+
+
+svc = dm(["ServiceLevel"])
+k = X.PlannedTransferCount.astype(float)
+cap, tr, util, bl = X.CarrierCapacityUtilizationPct, X.RouteTrafficIndex, X.DCUtilizationPct, X.DCBacklogShipments
+main = pd.concat([svc, svc.mul(X.DistanceKm, axis=0).add_suffix("_x_dist"), svc.mul(k, axis=0).add_suffix("_x_k"),
+                  X[["DistanceKm", "PlannedTransferCount"]].astype(float), pd.get_dummies(X.ServiceLevel.astype(str) + "_" + X.DestinationType.astype(str), dtype=float, drop_first=True),
+                  pd.Series(P, name="P"), dm(["CarrierID"]), dm(["RouteID"]), dm(["ForecastWeatherSeverity"]),
+                  X[["HolidayDemandPeriod", "DCUtilizationPct", "DCBacklogShipments", "CarrierCapacityUtilizationPct", "RouteTrafficIndex", "ForecastPrecipitationMm", "ForecastTemperatureC"]].astype(float),
+                  pd.get_dummies(X.dispatch_dow.astype(int), prefix="dow", dtype=float, drop_first=True),
+                  pd.DataFrame({"c80": h(cap, 80), "c85": h(cap, 85), "c90": h(cap, 90)}),
+                  pd.DataFrame({"backlog": bl, "util": util, "cap": cap, "traffic": tr}).mul(P / 24.0, axis=0).add_prefix("P_")], axis=1)
+Z = std(main)
+U = (np.arange(48) + 0.5) / 48.0   # equal-probability nodes for the gamma delay
+
+
+def fit_noise(r, mu, Ptr, grid_b1=(0.50, 0.55, 0.60, 0.65, 0.70), grid_p0=(0.0, 3.0, 6.0, 9.0, 12.0), dmin=0.5):
+    """Pick the transit share (b1, p0) and (c, theta) by Gaussian quasi-likelihood of the squared residuals."""
+    best = None
+    r2 = r ** 2
+    for b1 in grid_b1:
+        for p0 in grid_p0:
+            B = b1 * np.maximum(Ptr - p0, 1.0)
+            d = np.maximum(mu - B, dmin)
+            A = np.column_stack([B ** 2, d])
+            w0 = 1.0 / (40.0 + (0.09 * Ptr) ** 2)
+            (c2, th), _ = nnls(A * w0[:, None], r2 * w0)
+            v = np.maximum(A @ np.array([c2, th]), 1e-3)
+            ql = float(np.mean(np.log(v) + r2 / v))
+            if best is None or ql < best[0]:
+                best = (ql, b1, p0, float(np.sqrt(c2)), float(th))
+    return best
+
+
+def p_late(mu, Pv, b1, p0, c, theta, dmin=0.5):
+    B = b1 * np.maximum(Pv - p0, 1.0)
+    d = np.maximum(mu - B, dmin)
+    kappa = d / theta
+    D = theta * gammaincinv(kappa[:, None], U[None, :])          # delay quantile nodes, shape (n, 48)
+    zz = ((Pv - B)[:, None] - D) / np.maximum(c * B, 1e-6)[:, None]
+    return (1.0 - ndtr(zz)).mean(axis=1)
+
+
+def ecdf_n0(itr, iva, r, tau, Ws):
+    vm = Ridge(alpha=10.0).fit(Ws[itr], np.log(r ** 2 + 1.0))
+    s_tr, s_va = np.exp(0.5 * vm.predict(Ws[itr])), np.exp(0.5 * vm.predict(Ws[iva]))
+    pv = np.empty(iva.sum())
+    for lo_, hi_ in zip([0, 30, 54, 84], [30, 54, 84, 1e9]):
+        ma, mb = (P[itr] >= lo_) & (P[itr] < hi_), (P[iva] >= lo_) & (P[iva] < hi_)
+        zs = np.sort((r / s_tr)[ma])
+        pv[mb] = 1.0 - np.searchsorted(zs, (tau / s_va)[mb], side="right") / (len(zs) + 1.0)
+    return pv
+
+
+Wd = pd.concat([pd.DataFrame({"P": P / 60.0, "sqrtP": np.sqrt(P), "logP": np.log(P), "k": k}), dm(["ServiceLevel", "DestinationType", "ForecastWeatherSeverity"]), X.HolidayDemandPeriod.astype(float)], axis=1)
+Ws = std(Wd)
+rows = []
+for scheme, folds in SCHEMES.items():
+    pg, pn, mu_all = np.full(len(y), np.nan), np.full(len(y), np.nan), np.full(len(y), np.nan)
+    for fname, itr, iva in folds:
+        m = Ridge(alpha=1.0).fit(Z[itr], a[itr], sample_weight=wt[itr])
+        fit_tr = m.predict(Z[itr])
+        r = a[itr] - fit_tr
+        mu = m.predict(Z[iva])
+        ql, b1, p0, c, th = fit_noise(r, fit_tr, P[itr])
+        pg[iva] = p_late(mu, P[iva], b1, p0, c, th)
+        pn[iva] = ecdf_n0(itr, iva, r, P[iva] - mu, Ws)
+        mu_all[iva] = mu
+        print("%s %-6s noise fit: b1=%.2f p0=%.1f c=%.4f theta=%.3f ql=%.4f" % (scheme, fname, b1, p0, c, th, ql), flush=True)
+    for name, p in (("gamma-normal", pg), ("ecdf N0", pn)):
+        ok = ~np.isnan(p)
+        p_ = np.clip(p, 1e-4, 1 - 1e-4)
+        s, sh = summarize(y[ok], p_[ok]), summarize(y[ok & hol], p_[ok & hol])
+        rows.append({"noise": name, "scheme": scheme, "auc": s["auc"], "ap": s["ap"], "f1": s["best_f1"], "ll": s["logloss"], "f1@ef1": s["f1_at_ef1_thr"], "mean_p": s["mean_p"], "base": s["base_rate"],
+                     "hol_auc": sh["auc"], "hol_ap": sh["ap"], "hol_f1": sh["best_f1"], "hol_ll": sh["logloss"], "hol_f1@ef1": sh["f1_at_ef1_thr"], "hol_mean_p": sh["mean_p"], "hol_base": sh["base_rate"]})
+    np.save(OUT + "gn_%s.npy" % scheme, pg)
+    np.save(OUT + "gn_mu_%s.npy" % scheme, mu_all)
+    if scheme == "wb":
+        print("calibration of gamma-normal by planned-hours band:")
+        for lo_, hi_ in zip([0, 30, 54, 84], [30, 54, 84, 1e9]):
+            m_ = (P >= lo_) & (P < hi_)
+            print("  [%g, %g): pred %.4f actual %.4f | ecdf pred %.4f" % (lo_, hi_, pg[m_].mean(), y[m_].mean(), pn[m_].mean()))
+        dec = pd.qcut(pg, 10)
+        print(pd.DataFrame({"pred": pd.Series(pg).groupby(dec, observed=True).mean(), "actual": pd.Series(y).groupby(dec, observed=True).mean()}).round(4).T.to_string())
+print(pd.DataFrame(rows).round(4).to_string(index=False))

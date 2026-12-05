@@ -1,0 +1,5 @@
+* text=auto
+*.sh text eol=lf
+# data and result files are stored byte for byte
+*.csv -text
+*.ipynb -text

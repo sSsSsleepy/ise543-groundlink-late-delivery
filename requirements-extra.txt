@@ -1,0 +1,11 @@
+# Optional: EDA figures, the experiment scripts in src/exp, the notebooks, and the local prediction server.
+-r requirements.txt
+matplotlib
+xgboost
+catboost
+nbformat
+nbconvert
+ipykernel
+pillow
+fastapi
+uvicorn[standard]

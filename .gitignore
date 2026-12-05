@@ -1,0 +1,19 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+node_modules/
+
+# outputs of run_local.py and of the experiment scripts (rebuilt by running them)
+out/local/
+out/cache/
+out/preds/
+out/pkgtest/
+
+# generated files
+docker/context/
+training_pipeline.json
+inference_pipeline.json
+report/qa*/
+report/draft_*.pptx

@@ -1,0 +1,1725 @@
+{
+ "files": {
+  "shipment_summary_train": {
+   "rows": 89713,
+   "columns": 19
+  },
+  "dispatch_conditions_train": {
+   "rows": 89713,
+   "columns": 9
+  },
+  "shipment_summary_predict": {
+   "rows": 10001,
+   "columns": 17
+  },
+  "dispatch_conditions_predict": {
+   "rows": 10001,
+   "columns": 9
+  }
+ },
+ "integration": {
+  "train": {
+   "shipment_rows": 89713,
+   "condition_rows": 89713,
+   "shipment_duplicate_ids": 0,
+   "condition_duplicate_ids": 0,
+   "ids_only_in_shipments": 0,
+   "ids_only_in_conditions": 0,
+   "joined_rows": 89713
+  },
+  "predict": {
+   "shipment_rows": 10001,
+   "condition_rows": 10001,
+   "shipment_duplicate_ids": 0,
+   "condition_duplicate_ids": 0,
+   "ids_only_in_shipments": 0,
+   "ids_only_in_conditions": 0,
+   "joined_rows": 10001
+  },
+  "train_predict_id_overlap": 0
+ },
+ "target": {
+  "late": 15631,
+  "on_time": 74082,
+  "late_rate": 0.17423338869506091
+ },
+ "period": {
+  "train": [
+   "2025-01-01 14:00:00",
+   "2026-11-07 22:45:00",
+   676
+  ],
+  "predict": [
+   "2026-11-08 20:00:00",
+   "2026-12-31 23:45:00",
+   54
+  ]
+ },
+ "missing": {
+  "ShipmentID": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "ScheduledDispatchDateTime": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "OriginDCID": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "DestinationRegion": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "DestinationType": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "RouteID": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "CarrierID": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "CarrierType": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "ServiceLevel": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "ProductCategory": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "PackageCount": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "ShipmentWeightKg": {
+   "train_n": 2234,
+   "train_pct": 0.024901630755854783,
+   "predict_n": 252,
+   "predict_pct": 0.025197480251974803
+  },
+  "ShipmentVolumeM3": {
+   "train_n": 1841,
+   "train_pct": 0.020520994727631445,
+   "predict_n": 182,
+   "predict_pct": 0.018198180181981802
+  },
+  "DistanceKm": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "PlannedTransferCount": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "PlannedTransitHours": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "PromisedDeliveryDateTime": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "DCUtilizationPct": {
+   "train_n": 1706,
+   "train_pct": 0.01901619609198221,
+   "predict_n": 187,
+   "predict_pct": 0.018698130186981302
+  },
+  "DCBacklogShipments": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "CarrierCapacityUtilizationPct": {
+   "train_n": 2281,
+   "train_pct": 0.02542552361419192,
+   "predict_n": 396,
+   "predict_pct": 0.0395960403959604
+  },
+  "RouteTrafficIndex": {
+   "train_n": 1747,
+   "train_pct": 0.019473209010957164,
+   "predict_n": 203,
+   "predict_pct": 0.0202979702029797
+  },
+  "ForecastPrecipitationMm": {
+   "train_n": 1984,
+   "train_pct": 0.022114966615763603,
+   "predict_n": 188,
+   "predict_pct": 0.0187981201879812
+  },
+  "ForecastTemperatureC": {
+   "train_n": 2061,
+   "train_pct": 0.022973259170911683,
+   "predict_n": 138,
+   "predict_pct": 0.013798620137986202
+  },
+  "ForecastWeatherSeverity": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  },
+  "HolidayDemandPeriod": {
+   "train_n": 0,
+   "train_pct": 0.0,
+   "predict_n": 0,
+   "predict_pct": 0.0
+  }
+ },
+ "missing_rows_any": {
+  "train": 0.1449845618806639,
+  "predict": 0.14578542145785423
+ },
+ "snapshot_grain": {
+  "DCUtilizationPct": {
+   "entity": "OriginDCID",
+   "groups": 5840,
+   "max_distinct_values_in_group": 1,
+   "groups_all_missing": 119,
+   "groups_partially_missing": 0
+  },
+  "DCBacklogShipments": {
+   "entity": "OriginDCID",
+   "groups": 5840,
+   "max_distinct_values_in_group": 1,
+   "groups_all_missing": 0,
+   "groups_partially_missing": 0
+  },
+  "CarrierCapacityUtilizationPct": {
+   "entity": "CarrierID",
+   "groups": 8473,
+   "max_distinct_values_in_group": 1,
+   "groups_all_missing": 220,
+   "groups_partially_missing": 0
+  },
+  "RouteTrafficIndex": {
+   "entity": "RouteID",
+   "groups": 31536,
+   "max_distinct_values_in_group": 1,
+   "groups_all_missing": 626,
+   "groups_partially_missing": 0
+  },
+  "ForecastPrecipitationMm": {
+   "entity": "RouteID",
+   "groups": 31536,
+   "max_distinct_values_in_group": 1,
+   "groups_all_missing": 683,
+   "groups_partially_missing": 0
+  },
+  "ForecastTemperatureC": {
+   "entity": "DestinationRegion",
+   "groups": 4380,
+   "max_distinct_values_in_group": 1,
+   "groups_all_missing": 97,
+   "groups_partially_missing": 0
+  }
+ },
+ "category_variants": {
+  "OriginDCID": {
+   "raw_levels": 8,
+   "clean_levels": 8,
+   "rows_fixed": 0
+  },
+  "DestinationRegion": {
+   "raw_levels": 6,
+   "clean_levels": 6,
+   "rows_fixed": 0
+  },
+  "DestinationType": {
+   "raw_levels": 12,
+   "clean_levels": 3,
+   "rows_fixed": 998
+  },
+  "RouteID": {
+   "raw_levels": 48,
+   "clean_levels": 48,
+   "rows_fixed": 0
+  },
+  "CarrierID": {
+   "raw_levels": 12,
+   "clean_levels": 12,
+   "rows_fixed": 0
+  },
+  "CarrierType": {
+   "raw_levels": 3,
+   "clean_levels": 3,
+   "rows_fixed": 0
+  },
+  "ServiceLevel": {
+   "raw_levels": 3,
+   "clean_levels": 3,
+   "rows_fixed": 0
+  },
+  "ProductCategory": {
+   "raw_levels": 24,
+   "clean_levels": 6,
+   "rows_fixed": 1499
+  },
+  "ForecastWeatherSeverity": {
+   "raw_levels": 3,
+   "clean_levels": 3,
+   "rows_fixed": 0
+  }
+ },
+ "category_example": {
+  "'Urban'": 51407,
+  "'Suburban'": 32549,
+  "'Rural'": 14760,
+  "'urban'": 194,
+  "' Urban '": 174,
+  "'URBAN'": 166,
+  "'SUBURBAN'": 117,
+  "' Suburban '": 108,
+  "'suburban'": 104,
+  "'rural'": 49,
+  "'RURAL'": 45,
+  "' Rural '": 41
+ },
+ "consistency": {
+  "promised_equals_dispatch_plus_planned": 1.0,
+  "late_equals_actual_after_promised": 1.0,
+  "actual_before_dispatch": 0,
+  "route_matches_dc_and_region": 1.0,
+  "carrier_type_consistent": true,
+  "holiday_flag_constant_within_day": true,
+  "holiday_dates": [
+   "2025-11-15",
+   "2025-12-31",
+   "2026-11-15",
+   "2026-12-31"
+  ],
+  "planned_formula_exact_share": 1.0
+ },
+ "outliers": {
+  "ShipmentWeightKg": {
+   "p50": 12.57,
+   "p99": 156.31249999999898,
+   "p999": 367.80650000000054,
+   "max": 1733.0,
+   "n_above_q3_plus_3iqr": 3758,
+   "fence": 84.4
+  },
+  "ShipmentVolumeM3": {
+   "p50": 0.0873,
+   "p99": 0.9151500000000029,
+   "p999": 1.9492239999999992,
+   "max": 9.7356,
+   "n_above_q3_plus_3iqr": 3919,
+   "fence": 0.501395
+  },
+  "DistanceKm": {
+   "p50": 1908.15,
+   "p99": 5545.373999999999,
+   "p999": 6277.245299999993,
+   "max": 6888.5,
+   "n_above_q3_plus_3iqr": 0,
+   "fence": 9248.800000000001
+  },
+  "PackageCount": {
+   "p50": 3.0,
+   "p99": 8.0,
+   "p999": 10.0,
+   "max": 15.0,
+   "n_above_q3_plus_3iqr": 52,
+   "fence": 10.0
+  },
+  "DCBacklogShipments": {
+   "p50": 2.0,
+   "p99": 78.0,
+   "p999": 97.0,
+   "max": 111.0,
+   "n_above_q3_plus_3iqr": 3823,
+   "fence": 56.0
+  },
+  "RouteTrafficIndex": {
+   "p50": 1.049,
+   "p99": 1.295,
+   "p999": 1.3899479999999749,
+   "max": 1.524,
+   "n_above_q3_plus_3iqr": 6,
+   "fence": 1.4750000000000005
+  },
+  "ForecastPrecipitationMm": {
+   "p50": 0.5,
+   "p99": 29.0,
+   "p999": 43.7,
+   "max": 51.5,
+   "n_above_q3_plus_3iqr": 1181,
+   "fence": 27.2
+  }
+ },
+ "outlier_late_rate": {
+  "weight_top1pct": 0.17942857142857144,
+  "all": 0.17423338869506091
+ },
+ "density": {
+  "p001": 11.98634014299841,
+  "p50": 136.34615384615384,
+  "p999": 1521.3584179027443,
+  "max": 4880.836575875486
+ },
+ "describe_train": {
+  "PackageCount": {
+   "count": 89713.0,
+   "mean": 3.386,
+   "std": 1.616,
+   "min": 1.0,
+   "1%": 1.0,
+   "25%": 2.0,
+   "50%": 3.0,
+   "75%": 4.0,
+   "99%": 8.0,
+   "max": 15.0,
+   "missing": 0
+  },
+  "ShipmentWeightKg": {
+   "count": 87479.0,
+   "mean": 22.5,
+   "std": 34.295,
+   "min": 0.158,
+   "1%": 1.19,
+   "25%": 6.12,
+   "50%": 12.55,
+   "75%": 25.65,
+   "99%": 155.999,
+   "max": 1733.0,
+   "missing": 2234
+  },
+  "ShipmentVolumeM3": {
+   "count": 87872.0,
+   "mean": 0.143,
+   "std": 0.196,
+   "min": 0.001,
+   "1%": 0.011,
+   "25%": 0.049,
+   "50%": 0.087,
+   "75%": 0.162,
+   "99%": 0.914,
+   "max": 9.736,
+   "missing": 1841
+  },
+  "DistanceKm": {
+   "count": 89713.0,
+   "mean": 2227.332,
+   "std": 1365.371,
+   "min": 341.4,
+   "1%": 385.0,
+   "25%": 1201.8,
+   "50%": 1909.7,
+   "75%": 3216.0,
+   "99%": 5545.664,
+   "max": 6888.5,
+   "missing": 0
+  },
+  "PlannedTransferCount": {
+   "count": 89713.0,
+   "mean": 1.529,
+   "std": 1.254,
+   "min": 0.0,
+   "1%": 0.0,
+   "25%": 0.0,
+   "50%": 1.0,
+   "75%": 3.0,
+   "99%": 4.0,
+   "max": 4.0,
+   "missing": 0
+  },
+  "PlannedTransitHours": {
+   "count": 89713.0,
+   "mean": 59.748,
+   "std": 31.733,
+   "min": 12.0,
+   "1%": 18.0,
+   "25%": 36.0,
+   "50%": 54.0,
+   "75%": 84.0,
+   "99%": 144.0,
+   "max": 180.0,
+   "missing": 0
+  },
+  "DCUtilizationPct": {
+   "count": 88007.0,
+   "mean": 89.6,
+   "std": 11.26,
+   "min": 40.9,
+   "1%": 59.1,
+   "25%": 81.8,
+   "50%": 92.9,
+   "75%": 100.0,
+   "99%": 100.0,
+   "max": 100.0,
+   "missing": 1706
+  },
+  "DCBacklogShipments": {
+   "count": 89713.0,
+   "mean": 8.636,
+   "std": 15.373,
+   "min": 0.0,
+   "1%": 0.0,
+   "25%": 0.0,
+   "50%": 1.0,
+   "75%": 11.0,
+   "99%": 75.0,
+   "max": 111.0,
+   "missing": 0
+  },
+  "CarrierCapacityUtilizationPct": {
+   "count": 87432.0,
+   "mean": 75.073,
+   "std": 7.978,
+   "min": 45.0,
+   "1%": 56.7,
+   "25%": 69.8,
+   "50%": 75.2,
+   "75%": 80.3,
+   "99%": 94.5,
+   "max": 99.5,
+   "missing": 2281
+  },
+  "RouteTrafficIndex": {
+   "count": 87966.0,
+   "mean": 1.044,
+   "std": 0.089,
+   "min": 0.727,
+   "1%": 0.85,
+   "25%": 0.986,
+   "50%": 1.041,
+   "75%": 1.098,
+   "99%": 1.28,
+   "max": 1.524,
+   "missing": 1747
+  },
+  "ForecastPrecipitationMm": {
+   "count": 87729.0,
+   "mean": 4.27,
+   "std": 6.448,
+   "min": 0.0,
+   "1%": 0.0,
+   "25%": 0.0,
+   "50%": 0.7,
+   "75%": 6.8,
+   "99%": 29.4,
+   "max": 44.8,
+   "missing": 1984
+  },
+  "ForecastTemperatureC": {
+   "count": 87652.0,
+   "mean": 16.75,
+   "std": 10.794,
+   "min": -12.5,
+   "1%": -7.3,
+   "25%": 9.8,
+   "50%": 18.3,
+   "75%": 25.1,
+   "99%": 35.7,
+   "max": 43.0,
+   "missing": 2061
+  },
+  "HolidayDemandPeriod": {
+   "count": 89713.0,
+   "mean": 0.097,
+   "std": 0.296,
+   "min": 0.0,
+   "1%": 0.0,
+   "25%": 0.0,
+   "50%": 0.0,
+   "75%": 0.0,
+   "99%": 1.0,
+   "max": 1.0,
+   "missing": 0
+  }
+ },
+ "describe_predict": {
+  "PackageCount": {
+   "count": 10001.0,
+   "mean": 3.39,
+   "std": 1.602,
+   "min": 1.0,
+   "1%": 1.0,
+   "25%": 2.0,
+   "50%": 3.0,
+   "75%": 4.0,
+   "99%": 8.0,
+   "max": 12.0
+  },
+  "ShipmentWeightKg": {
+   "count": 9749.0,
+   "mean": 22.443,
+   "std": 33.157,
+   "min": 0.44,
+   "1%": 1.26,
+   "25%": 6.13,
+   "50%": 12.71,
+   "75%": 26.04,
+   "99%": 160.038,
+   "max": 922.8
+  },
+  "ShipmentVolumeM3": {
+   "count": 9819.0,
+   "mean": 0.143,
+   "std": 0.183,
+   "min": 0.002,
+   "1%": 0.011,
+   "25%": 0.05,
+   "50%": 0.088,
+   "75%": 0.164,
+   "99%": 0.927,
+   "max": 3.728
+  },
+  "DistanceKm": {
+   "count": 10001.0,
+   "mean": 2216.146,
+   "std": 1365.023,
+   "min": 349.0,
+   "1%": 387.7,
+   "25%": 1186.0,
+   "50%": 1898.3,
+   "75%": 3181.8,
+   "99%": 5544.1,
+   "max": 6766.6
+  },
+  "PlannedTransferCount": {
+   "count": 10001.0,
+   "mean": 1.51,
+   "std": 1.257,
+   "min": 0.0,
+   "1%": 0.0,
+   "25%": 0.0,
+   "50%": 1.0,
+   "75%": 3.0,
+   "99%": 4.0,
+   "max": 4.0
+  },
+  "PlannedTransitHours": {
+   "count": 10001.0,
+   "mean": 59.444,
+   "std": 31.712,
+   "min": 12.0,
+   "1%": 18.0,
+   "25%": 30.0,
+   "50%": 48.0,
+   "75%": 84.0,
+   "99%": 138.0,
+   "max": 168.0
+  },
+  "DCUtilizationPct": {
+   "count": 9814.0,
+   "mean": 98.097,
+   "std": 5.255,
+   "min": 69.0,
+   "1%": 74.3,
+   "25%": 100.0,
+   "50%": 100.0,
+   "75%": 100.0,
+   "99%": 100.0,
+   "max": 100.0
+  },
+  "DCBacklogShipments": {
+   "count": 10001.0,
+   "mean": 25.463,
+   "std": 22.46,
+   "min": 0.0,
+   "1%": 0.0,
+   "25%": 7.0,
+   "50%": 20.0,
+   "75%": 37.0,
+   "99%": 89.0,
+   "max": 97.0
+  },
+  "CarrierCapacityUtilizationPct": {
+   "count": 9605.0,
+   "mean": 83.716,
+   "std": 8.21,
+   "min": 55.1,
+   "1%": 63.5,
+   "25%": 78.4,
+   "50%": 85.4,
+   "75%": 90.2,
+   "99%": 97.1,
+   "max": 99.4
+  },
+  "RouteTrafficIndex": {
+   "count": 9798.0,
+   "mean": 1.14,
+   "std": 0.091,
+   "min": 0.859,
+   "1%": 0.91,
+   "25%": 1.085,
+   "50%": 1.147,
+   "75%": 1.198,
+   "99%": 1.349,
+   "max": 1.466
+  },
+  "ForecastPrecipitationMm": {
+   "count": 9813.0,
+   "mean": 3.909,
+   "std": 6.225,
+   "min": 0.0,
+   "1%": 0.0,
+   "25%": 0.0,
+   "50%": 0.0,
+   "75%": 6.4,
+   "99%": 22.2,
+   "max": 51.5
+  },
+  "ForecastTemperatureC": {
+   "count": 9863.0,
+   "mean": 7.654,
+   "std": 7.53,
+   "min": -9.5,
+   "1%": -7.3,
+   "25%": 1.1,
+   "50%": 7.2,
+   "75%": 14.2,
+   "99%": 22.3,
+   "max": 23.7
+  },
+  "HolidayDemandPeriod": {
+   "count": 10001.0,
+   "mean": 0.893,
+   "std": 0.309,
+   "min": 0.0,
+   "1%": 0.0,
+   "25%": 1.0,
+   "50%": 1.0,
+   "75%": 1.0,
+   "99%": 1.0,
+   "max": 1.0
+  }
+ },
+ "cat_freq": {
+  "OriginDCID": {
+   "DC06": [
+    13298,
+    0.14822823893973003,
+    0.1822830500827192
+   ],
+   "DC01": [
+    13115,
+    0.1461884007891833,
+    0.12131147540983607
+   ],
+   "DC05": [
+    12752,
+    0.1421421644577709,
+    0.1410759096612296
+   ],
+   "DC07": [
+    11526,
+    0.12847636351476374,
+    0.2831858407079646
+   ],
+   "DC04": [
+    10508,
+    0.11712906713631246,
+    0.1460791777693186
+   ],
+   "DC03": [
+    10420,
+    0.11614816135900037,
+    0.16122840690978887
+   ],
+   "DC02": [
+    9339,
+    0.1040986256172461,
+    0.12678016918299603
+   ],
+   "DC08": [
+    8755,
+    0.09758897818599312,
+    0.24603083952027413
+   ]
+  },
+  "DestinationRegion": {
+   "Midwest": [
+    16710,
+    0.18626063112369445,
+    0.19425493716337522
+   ],
+   "Pacific": [
+    15691,
+    0.1749021880886828,
+    0.1379134535721114
+   ],
+   "South Central": [
+    15627,
+    0.17418880206881945,
+    0.14474947206757535
+   ],
+   "Northeast": [
+    14551,
+    0.16219499960986702,
+    0.21111951068655074
+   ],
+   "Southeast": [
+    13946,
+    0.15545127239084636,
+    0.1477843109135236
+   ],
+   "Mountain": [
+    13188,
+    0.14700210671808991,
+    0.21428571428571427
+   ]
+  },
+  "DestinationType": {
+   "Urban": [
+    46778,
+    0.5214183005807408,
+    0.19015349095728762
+   ],
+   "Suburban": [
+    29515,
+    0.32899356837916466,
+    0.1724208029815348
+   ],
+   "Rural": [
+    13420,
+    0.14958813104009452,
+    0.12272727272727273
+   ]
+  },
+  "RouteID": {
+   "RT-DC01-PC": [
+    3507,
+    0.03909132455719907,
+    0.24921585400627316
+   ],
+   "RT-DC06-MW": [
+    3238,
+    0.03609287394246096,
+    0.37183446571958
+   ],
+   "RT-DC05-SC": [
+    2907,
+    0.032403330620980234,
+    0.2958376332989336
+   ],
+   "RT-DC06-NE": [
+    2599,
+    0.028970160400387905,
+    0.17391304347826086
+   ],
+   "RT-DC07-MW": [
+    2535,
+    0.02825677438052456,
+    0.4493096646942801
+   ],
+   "RT-DC08-NE": [
+    2530,
+    0.02820104109772274,
+    0.549407114624506
+   ],
+   "RT-DC01-MT": [
+    2512,
+    0.028000401279636173,
+    0.125
+   ],
+   "RT-DC02-PC": [
+    2504,
+    0.027911228027153255,
+    0.14896166134185304
+   ],
+   "RT-DC07-SE": [
+    2464,
+    0.027465361764738665,
+    0.3031655844155844
+   ],
+   "RT-DC05-MW": [
+    2358,
+    0.026283816169340005,
+    0.07845631891433417
+   ],
+   "RT-DC03-PC": [
+    2302,
+    0.025659603401959583,
+    0.1364031277150304
+   ],
+   "RT-DC06-SE": [
+    2273,
+    0.025336350361709007,
+    0.16454025516937967
+   ],
+   "RT-DC07-NE": [
+    2154,
+    0.024009898231025603,
+    0.4331476323119777
+   ],
+   "RT-DC05-SE": [
+    2144,
+    0.02389843166542196,
+    0.18796641791044777
+   ],
+   "RT-DC06-SC": [
+    2122,
+    0.02365320522109393,
+    0.06927426955702168
+   ],
+   "RT-DC01-SC": [
+    2095,
+    0.023352245493964086,
+    0.0892601431980907
+   ],
+   "RT-DC07-SC": [
+    2088,
+    0.023274218898041533,
+    0.1475095785440613
+   ],
+   "RT-DC04-PC": [
+    2037,
+    0.022705739413462933,
+    0.11585665193912617
+   ],
+   "RT-DC03-SC": [
+    1978,
+    0.022048086676401412,
+    0.17795753286147623
+   ],
+   "RT-DC01-MW": [
+    1950,
+    0.0217359802927112,
+    0.05435897435897436
+   ],
+   "RT-DC03-MT": [
+    1938,
+    0.021602220413986826,
+    0.42208462332301344
+   ],
+   "RT-DC05-NE": [
+    1910,
+    0.02129011403029661,
+    0.04397905759162304
+   ],
+   "RT-DC04-SC": [
+    1882,
+    0.0209780076466064,
+    0.11158342189160468
+   ],
+   "RT-DC02-MT": [
+    1878,
+    0.020933421020364943,
+    0.33280085197018106
+   ],
+   "RT-DC08-MW": [
+    1839,
+    0.02049870141451072,
+    0.19630233822729745
+   ],
+   "RT-DC04-MW": [
+    1828,
+    0.020376088192346705,
+    0.07768052516411379
+   ],
+   "RT-DC04-MT": [
+    1805,
+    0.020119715091458316,
+    0.39833795013850415
+   ],
+   "RT-DC05-PC": [
+    1782,
+    0.019863341990569928,
+    0.09988776655443322
+   ],
+   "RT-DC05-MT": [
+    1651,
+    0.01840312998116215,
+    0.05390672319806178
+   ],
+   "RT-DC06-PC": [
+    1583,
+    0.017645157335057348,
+    0.060644346178142766
+   ],
+   "RT-DC01-SE": [
+    1570,
+    0.017500250799772608,
+    0.03503184713375796
+   ],
+   "RT-DC03-MW": [
+    1548,
+    0.017255024355444584,
+    0.050387596899224806
+   ],
+   "RT-DC08-SE": [
+    1546,
+    0.017232731042323854,
+    0.13389391979301424
+   ],
+   "RT-DC04-SE": [
+    1499,
+    0.016708838183986715,
+    0.1000667111407605
+   ],
+   "RT-DC06-MT": [
+    1483,
+    0.01653049167902088,
+    0.10182063385030343
+   ],
+   "RT-DC01-NE": [
+    1481,
+    0.01650819836590015,
+    0.03713706954760297
+   ],
+   "RT-DC04-NE": [
+    1457,
+    0.016240678608451395,
+    0.053534660260809885
+   ],
+   "RT-DC02-MW": [
+    1414,
+    0.015761372376355713,
+    0.021923620933521924
+   ],
+   "RT-DC03-SE": [
+    1402,
+    0.015627612497631335,
+    0.05492154065620542
+   ],
+   "RT-DC02-SC": [
+    1327,
+    0.014791613255603981,
+    0.05124340617935192
+   ],
+   "RT-DC03-NE": [
+    1252,
+    0.013955614013576628,
+    0.03274760383386582
+   ],
+   "RT-DC08-SC": [
+    1228,
+    0.013688094256127874,
+    0.10586319218241043
+   ],
+   "RT-DC02-NE": [
+    1168,
+    0.013019294862505991,
+    0.03339041095890411
+   ],
+   "RT-DC07-PC": [
+    1153,
+    0.01285209501410052,
+    0.04423243712055507
+   ],
+   "RT-DC07-MT": [
+    1132,
+    0.012618015226332862,
+    0.07597173144876325
+   ],
+   "RT-DC02-SE": [
+    1048,
+    0.011681696075262225,
+    0.04580152671755725
+   ],
+   "RT-DC08-PC": [
+    823,
+    0.009173698349180163,
+    0.05103280680437424
+   ],
+   "RT-DC08-MT": [
+    789,
+    0.008794712026127763,
+    0.030418250950570342
+   ]
+  },
+  "CarrierID": {
+   "CR01": [
+    16764,
+    0.18686255057795415,
+    0.07068718682891911
+   ],
+   "CR02": [
+    15125,
+    0.16859318047551636,
+    0.1849917355371901
+   ],
+   "CR03": [
+    14500,
+    0.16162652012528841,
+    0.18144827586206896
+   ],
+   "CR04": [
+    13701,
+    0.152720341533557,
+    0.1672870593387344
+   ],
+   "CR05": [
+    10681,
+    0.11905743872125556,
+    0.18640576725025745
+   ],
+   "CR10": [
+    3984,
+    0.04440827973649304,
+    0.15562248995983935
+   ],
+   "CR08": [
+    3859,
+    0.04301494766644745,
+    0.3252137859549106
+   ],
+   "CR07": [
+    3123,
+    0.034811008438019014,
+    0.21133525456292027
+   ],
+   "CR06": [
+    2702,
+    0.03011826602610547,
+    0.45928941524796446
+   ],
+   "CR09": [
+    2471,
+    0.027543388360661218,
+    0.24119789558883042
+   ],
+   "CR12": [
+    1681,
+    0.018737529677973094,
+    0.11064842355740631
+   ],
+   "CR11": [
+    1122,
+    0.012506548660729214,
+    0.1568627450980392
+   ]
+  },
+  "CarrierType": {
+   "National": [
+    70771,
+    0.7888600314335715,
+    0.15397549843862599
+   ],
+   "Regional": [
+    16139,
+    0.1798958902277262,
+    0.2708965859099077
+   ],
+   "Specialty": [
+    2803,
+    0.031244078338702307,
+    0.12914734213342846
+   ]
+  },
+  "ServiceLevel": {
+   "Standard": [
+    46975,
+    0.5236141919231326,
+    0.17634912187333687
+   ],
+   "Economy": [
+    28089,
+    0.31309843612408456,
+    0.18117412510235323
+   ],
+   "Expedited": [
+    14649,
+    0.16328737195278276,
+    0.15414021434910233
+   ]
+  },
+  "ProductCategory": {
+   "Apparel": [
+    20788,
+    0.23171669657686178,
+    0.18082547623629017
+   ],
+   "Home Goods": [
+    18112,
+    0.2018882436213258,
+    0.17761704946996468
+   ],
+   "Electronics": [
+    16839,
+    0.1876985498199815,
+    0.16907179761268484
+   ],
+   "Industrial Parts": [
+    13508,
+    0.15056903681740663,
+    0.17049156055670714
+   ],
+   "Nonperishable Food": [
+    11661,
+    0.12998116215041297,
+    0.17296972815367465
+   ],
+   "Perishables": [
+    8805,
+    0.09814631101401135,
+    0.16899488926746167
+   ]
+  },
+  "ForecastWeatherSeverity": {
+   "Low": [
+    74365,
+    0.8289211151115223,
+    0.15918778995495192
+   ],
+   "Moderate": [
+    13185,
+    0.1469686667484088,
+    0.21971937808115283
+   ],
+   "Severe": [
+    2163,
+    0.024110218140068886,
+    0.41423948220064727
+   ]
+  }
+ },
+ "late_by": {
+  "HolidayDemandPeriod": {
+   "0": {
+    "mean": 0.1654,
+    "size": 81025
+   },
+   "1": {
+    "mean": 0.2566,
+    "size": 8688
+   }
+  },
+  "PlannedTransferCount": {
+   "0": {
+    "mean": 0.3248,
+    "size": 23432
+   },
+   "1": {
+    "mean": 0.1955,
+    "size": 25800
+   },
+   "2": {
+    "mean": 0.1044,
+    "size": 15646
+   },
+   "3": {
+    "mean": 0.059,
+    "size": 19269
+   },
+   "4": {
+    "mean": 0.037,
+    "size": 5566
+   }
+  },
+  "PackageCount": {
+   "1": {
+    "mean": 0.171,
+    "size": 9072
+   },
+   "2": {
+    "mean": 0.168,
+    "size": 20059
+   },
+   "3": {
+    "mean": 0.1756,
+    "size": 22810
+   },
+   "4": {
+    "mean": 0.177,
+    "size": 17713
+   },
+   "5": {
+    "mean": 0.1795,
+    "size": 10936
+   },
+   "6": {
+    "mean": 0.175,
+    "size": 5439
+   },
+   "7": {
+    "mean": 0.1755,
+    "size": 2239
+   },
+   "8": {
+    "mean": 0.1825,
+    "size": 926
+   },
+   "9": {
+    "mean": 0.2039,
+    "size": 358
+   },
+   "10": {
+    "mean": 0.1532,
+    "size": 111
+   },
+   "11": {
+    "mean": 0.0811,
+    "size": 37
+   },
+   "12": {
+    "mean": 0.0,
+    "size": 8
+   },
+   "13": {
+    "mean": 0.0,
+    "size": 3
+   },
+   "15": {
+    "mean": 0.5,
+    "size": 2
+   }
+  }
+ },
+ "ratio": {
+  "median": 0.8144404761904761,
+  "p80": 0.9755,
+  "p90": 1.0974240740740742,
+  "p99": 1.6177613333333334,
+  "delay_hours_when_late_median": 4.587,
+  "early_hours_when_on_time_median": 11.911999999999999
+ },
+ "monthly": {
+  "2025-01": {
+   "n": 3342,
+   "late": 0.1783,
+   "util": 84.0629,
+   "backlog": 4.9099,
+   "cap": 72.3371,
+   "traffic": 1.019,
+   "temp": 3.709,
+   "holiday": 0.0
+  },
+  "2025-02": {
+   "n": 3365,
+   "late": 0.1438,
+   "util": 83.7461,
+   "backlog": 2.4686,
+   "cap": 71.1867,
+   "traffic": 1.0191,
+   "temp": 5.6182,
+   "holiday": 0.0
+  },
+  "2025-03": {
+   "n": 3820,
+   "late": 0.1558,
+   "util": 87.862,
+   "backlog": 3.3615,
+   "cap": 72.9339,
+   "traffic": 1.0137,
+   "temp": 9.6071,
+   "holiday": 0.0
+  },
+  "2025-04": {
+   "n": 3799,
+   "late": 0.164,
+   "util": 89.4768,
+   "backlog": 7.0366,
+   "cap": 73.2671,
+   "traffic": 1.0379,
+   "temp": 14.6015,
+   "holiday": 0.0
+  },
+  "2025-05": {
+   "n": 3975,
+   "late": 0.1691,
+   "util": 90.0683,
+   "backlog": 4.4458,
+   "cap": 73.9192,
+   "traffic": 1.0339,
+   "temp": 20.8549,
+   "holiday": 0.0
+  },
+  "2025-06": {
+   "n": 3851,
+   "late": 0.1607,
+   "util": 91.9529,
+   "backlog": 5.4181,
+   "cap": 74.4343,
+   "traffic": 1.0366,
+   "temp": 25.7263,
+   "holiday": 0.0
+  },
+  "2025-07": {
+   "n": 4105,
+   "late": 0.1566,
+   "util": 88.4265,
+   "backlog": 5.0346,
+   "cap": 73.7896,
+   "traffic": 1.0324,
+   "temp": 27.953,
+   "holiday": 0.0
+  },
+  "2025-08": {
+   "n": 3981,
+   "late": 0.1635,
+   "util": 89.6581,
+   "backlog": 5.0075,
+   "cap": 75.1702,
+   "traffic": 1.0378,
+   "temp": 27.9467,
+   "holiday": 0.0
+  },
+  "2025-09": {
+   "n": 3889,
+   "late": 0.1306,
+   "util": 85.1403,
+   "backlog": 2.6853,
+   "cap": 73.0467,
+   "traffic": 1.0129,
+   "temp": 21.5886,
+   "holiday": 0.0
+  },
+  "2025-10": {
+   "n": 4497,
+   "late": 0.1883,
+   "util": 92.0594,
+   "backlog": 10.0785,
+   "cap": 77.7038,
+   "traffic": 1.0642,
+   "temp": 17.7697,
+   "holiday": 0.0
+  },
+  "2025-11": {
+   "n": 4852,
+   "late": 0.2156,
+   "util": 96.4582,
+   "backlog": 22.7566,
+   "cap": 79.9322,
+   "traffic": 1.0956,
+   "temp": 9.7532,
+   "holiday": 0.5513
+  },
+  "2025-12": {
+   "n": 6013,
+   "late": 0.2726,
+   "util": 99.0301,
+   "backlog": 32.3496,
+   "cap": 85.0186,
+   "traffic": 1.1626,
+   "temp": 5.5265,
+   "holiday": 1.0
+  },
+  "2026-01": {
+   "n": 3426,
+   "late": 0.1673,
+   "util": 88.6013,
+   "backlog": 8.8923,
+   "cap": 73.4999,
+   "traffic": 1.0168,
+   "temp": 5.1099,
+   "holiday": 0.0
+  },
+  "2026-02": {
+   "n": 3277,
+   "late": 0.1465,
+   "util": 84.3068,
+   "backlog": 2.5322,
+   "cap": 71.5781,
+   "traffic": 1.0185,
+   "temp": 4.7081,
+   "holiday": 0.0
+  },
+  "2026-03": {
+   "n": 3942,
+   "late": 0.1753,
+   "util": 88.6771,
+   "backlog": 5.1989,
+   "cap": 72.2722,
+   "traffic": 1.0276,
+   "temp": 8.2462,
+   "holiday": 0.0
+  },
+  "2026-04": {
+   "n": 3912,
+   "late": 0.1679,
+   "util": 90.0953,
+   "backlog": 7.6138,
+   "cap": 75.0604,
+   "traffic": 1.0298,
+   "temp": 14.2818,
+   "holiday": 0.0
+  },
+  "2026-05": {
+   "n": 4063,
+   "late": 0.157,
+   "util": 85.1948,
+   "backlog": 2.1607,
+   "cap": 74.2321,
+   "traffic": 1.0284,
+   "temp": 20.5523,
+   "holiday": 0.0
+  },
+  "2026-06": {
+   "n": 4024,
+   "late": 0.1444,
+   "util": 87.4906,
+   "backlog": 5.7662,
+   "cap": 73.9986,
+   "traffic": 1.0326,
+   "temp": 26.0239,
+   "holiday": 0.0
+  },
+  "2026-07": {
+   "n": 4228,
+   "late": 0.1677,
+   "util": 87.3331,
+   "backlog": 5.7339,
+   "cap": 75.4087,
+   "traffic": 1.0253,
+   "temp": 28.5369,
+   "holiday": 0.0
+  },
+  "2026-08": {
+   "n": 4156,
+   "late": 0.1838,
+   "util": 92.8337,
+   "backlog": 12.5763,
+   "cap": 74.0241,
+   "traffic": 1.033,
+   "temp": 27.7241,
+   "holiday": 0.0
+  },
+  "2026-09": {
+   "n": 3991,
+   "late": 0.1624,
+   "util": 87.8884,
+   "backlog": 6.4595,
+   "cap": 73.7039,
+   "traffic": 1.0384,
+   "temp": 23.3986,
+   "holiday": 0.0
+  },
+  "2026-10": {
+   "n": 4325,
+   "late": 0.1706,
+   "util": 89.7387,
+   "backlog": 6.7283,
+   "cap": 75.3169,
+   "traffic": 1.0527,
+   "temp": 18.0208,
+   "holiday": 0.0
+  },
+  "2026-11": {
+   "n": 4708,
+   "late": 0.2602,
+   "util": 97.7817,
+   "backlog": 22.2887,
+   "cap": 80.2741,
+   "traffic": 1.116,
+   "temp": 9.9402,
+   "holiday": 0.5854
+  },
+  "2026-12": {
+   "n": 6173,
+   "late": null,
+   "util": 98.2755,
+   "backlog": 27.2122,
+   "cap": 85.9324,
+   "traffic": 1.1566,
+   "temp": 6.58,
+   "holiday": 1.0
+  }
+ },
+ "segments": {
+  "train_regular": {
+   "n": 81025,
+   "late_rate": 0.16540573896945387,
+   "DCUtilizationPct": 88.67792323750596,
+   "DCBacklogShipments": 6.38676951558161,
+   "CarrierCapacityUtilizationPct": 74.15001393145722,
+   "RouteTrafficIndex": 1.033665027109305,
+   "ForecastTemperatureC": 17.890387166045603,
+   "ForecastPrecipitationMm": 4.261000731196893,
+   "HolidayDemandPeriod": 0.0
+  },
+  "train_holiday_2025": {
+   "n": 8688,
+   "late_rate": 0.256560773480663,
+   "DCUtilizationPct": 98.23799034044058,
+   "DCBacklogShipments": 29.617403314917127,
+   "CarrierCapacityUtilizationPct": 83.66873967429784,
+   "RouteTrafficIndex": 1.1449268263897086,
+   "ForecastTemperatureC": 6.114645929067986,
+   "ForecastPrecipitationMm": 4.35742833353158,
+   "HolidayDemandPeriod": 1.0
+  },
+  "predict_window": {
+   "n": 10001,
+   "late_rate": null,
+   "DCUtilizationPct": 98.09692276339922,
+   "DCBacklogShipments": 25.462753724627536,
+   "CarrierCapacityUtilizationPct": 83.71643935450285,
+   "RouteTrafficIndex": 1.1403073076137986,
+   "ForecastTemperatureC": 7.653817296968469,
+   "ForecastPrecipitationMm": 3.9092122694385005,
+   "HolidayDemandPeriod": 0.8928107189281071
+  }
+ },
+ "corr_with_late": {
+  "PackageCount": 0.0088,
+  "ShipmentWeightKg": 0.0002,
+  "ShipmentVolumeM3": 0.006,
+  "DistanceKm": -0.2995,
+  "PlannedTransferCount": -0.2722,
+  "PlannedTransitHours": -0.2813,
+  "DCUtilizationPct": 0.0651,
+  "DCBacklogShipments": 0.0786,
+  "CarrierCapacityUtilizationPct": 0.0167,
+  "RouteTrafficIndex": -0.0037,
+  "ForecastPrecipitationMm": 0.0467,
+  "ForecastTemperatureC": -0.0562,
+  "HolidayDemandPeriod": 0.0711
+ },
+ "imputation_example": {
+  "dc": "DC03",
+  "window": [
+   "2026-01-28",
+   "2026-03-30"
+  ],
+  "missing_days": 5
+ },
+ "imputation_accuracy": {
+  "DCUtilizationPct": {
+   "rmse": 3.8931758531255087,
+   "sd": 11.25232504513458,
+   "corr": 0.9397949830625529
+  },
+  "CarrierCapacityUtilizationPct": {
+   "rmse": 5.347073737109038,
+   "sd": 8.236869538445243,
+   "corr": 0.7565240480843899
+  },
+  "RouteTrafficIndex": {
+   "rmse": 0.07319300296113235,
+   "sd": 0.09282064253770479,
+   "corr": 0.6439879504914838
+  },
+  "ForecastTemperatureC": {
+   "rmse": 3.015783949521033,
+   "sd": 10.91481946138886,
+   "corr": 0.9615018285280932
+  },
+  "ForecastPrecipitationMm": {
+   "exact_share_max_of_regions": 1.0
+  }
+ },
+ "home_region": {
+  "DC01": "Pacific",
+  "DC02": "Pacific",
+  "DC03": "Mountain",
+  "DC04": "Mountain",
+  "DC05": "South Central",
+  "DC06": "Midwest",
+  "DC07": "Southeast",
+  "DC08": "Northeast"
+ },
+ "weekday": {
+  "0": {
+   "n": 14575,
+   "late": 0.1734,
+   "traffic": 1.0712
+  },
+  "1": {
+   "n": 15043,
+   "late": 0.1733,
+   "traffic": 1.0728
+  },
+  "2": {
+   "n": 14935,
+   "late": 0.1822,
+   "traffic": 1.0756
+  },
+  "3": {
+   "n": 14672,
+   "late": 0.1817,
+   "traffic": 1.0626
+  },
+  "4": {
+   "n": 13125,
+   "late": 0.1822,
+   "traffic": 1.0418
+  },
+  "5": {
+   "n": 9275,
+   "late": 0.1628,
+   "traffic": 0.9673
+  },
+  "6": {
+   "n": 8088,
+   "late": 0.1495,
+   "traffic": 0.9449
+  }
+ },
+ "hour": {
+  "14": {
+   "mean": 0.1768,
+   "size": 4422
+  },
+  "15": {
+   "mean": 0.1678,
+   "size": 7048
+  },
+  "16": {
+   "mean": 0.168,
+   "size": 8935
+  },
+  "17": {
+   "mean": 0.1745,
+   "size": 10774
+  },
+  "18": {
+   "mean": 0.1779,
+   "size": 11871
+  },
+  "19": {
+   "mean": 0.1756,
+   "size": 12081
+  },
+  "20": {
+   "mean": 0.1759,
+   "size": 11112
+  },
+  "21": {
+   "mean": 0.1669,
+   "size": 9856
+  },
+  "22": {
+   "mean": 0.1811,
+   "size": 8148
+  },
+  "23": {
+   "mean": 0.1786,
+   "size": 5466
+  }
+ }
+}

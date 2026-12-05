@@ -1,0 +1,748 @@
+{
+ "project": "famous-smithy-516610-j1",
+ "region": "us-central1",
+ "bucket": "gs://ise543-groundlink-370725994330",
+ "training_run": {
+  "name": "groundlink-late-delivery-training-20261203131727",
+  "resource_name": "projects/370725994330/locations/us-central1/pipelineJobs/groundlink-late-delivery-training-20261203131727",
+  "state": "PIPELINE_STATE_SUCCEEDED",
+  "create_time": "2026-12-03 13:17:29.888743+00:00",
+  "start_time": "2026-12-03 13:19:50.674927+00:00",
+  "end_time": "2026-12-03 14:14:36.522959+00:00",
+  "minutes": 54.8,
+  "console": "https://console.cloud.google.com/vertex-ai/locations/us-central1/pipelines/runs/groundlink-late-delivery-training-20261203131727?project=famous-smithy-516610-j1",
+  "tasks": [
+   {
+    "task": "condition-1",
+    "state": "SUCCEEDED",
+    "seconds": 1818.092277
+   },
+   {
+    "task": "backtest-model",
+    "state": "SUCCEEDED",
+    "seconds": 643.197325
+   },
+   {
+    "task": "fit-preprocessor",
+    "state": "SUCCEEDED",
+    "seconds": 123.075636
+   },
+   {
+    "task": "integrate-data",
+    "state": "SUCCEEDED",
+    "seconds": 326.922576
+   },
+   {
+    "task": "clean-and-validate",
+    "state": "SUCCEEDED",
+    "seconds": 296.447855
+   },
+   {
+    "task": "engineer-features",
+    "state": "SUCCEEDED",
+    "seconds": 73.231169
+   },
+   {
+    "task": "train-final-model",
+    "state": "SUCCEEDED",
+    "seconds": 306.353586
+   },
+   {
+    "task": "deploy-and-smoke-test",
+    "state": "SUCCEEDED",
+    "seconds": 1325.25088
+   },
+   {
+    "task": "register-model",
+    "state": "SUCCEEDED",
+    "seconds": 184.167562
+   }
+  ],
+  "artifacts": {
+   "backtest-model.backtest": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/backtest-model_-3293929080658853888/backtest",
+    "type": "system.Artifact",
+    "metadata": {}
+   },
+   "backtest-model.evaluation": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/backtest-model_-3293929080658853888/evaluation",
+    "type": "system.Metrics",
+    "metadata": {
+     "holiday_backtest.flagged_share": 0.35706260851802674,
+     "recent_holdout.roc_auc": 0.8190576041509244,
+     "holiday_backtest.f1": 0.5957446808510638,
+     "holiday_backtest.late_rate": 0.2525788989888673,
+     "holiday_backtest.recall": 0.7189648200566114,
+     "recent_holdout.precision": 0.44932975871313674,
+     "recent_holdout.flagged_share": 0.2517548596112311,
+     "recent_holdout.f1_at_0_5": 0.40268456375838924,
+     "holiday_backtest.accuracy": 0.753549177816362,
+     "recent_holdout.accuracy": 0.7990010799136069,
+     "recent_holdout.threshold": 0.2635082777999738,
+     "recent_holdout.recall": 0.6446153846153846,
+     "holiday_backtest.precision": 0.5085812356979404,
+     "holiday_backtest.threshold": 0.30826211678805054,
+     "recent_holdout.pr_auc": 0.5113672488181673,
+     "recent_holdout.f1": 0.5295418641390206,
+     "holiday_backtest.pr_auc": 0.6149232489637677,
+     "recent_holdout.n": 7408.0,
+     "holiday_backtest.roc_auc": 0.8086786874633028,
+     "holiday_backtest.f1_at_0_5": 0.5568875819950238,
+     "recent_holdout.late_rate": 0.17548596112311016,
+     "holiday_backtest.n": 9791.0
+    }
+   },
+   "backtest-model.evaluation_report": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/backtest-model_-3293929080658853888/evaluation_report.md",
+    "type": "system.Markdown",
+    "metadata": {}
+   },
+   "backtest-model.holdout_curves": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/backtest-model_-3293929080658853888/holdout_curves",
+    "type": "system.ClassificationMetrics",
+    "metadata": {
+     "confidenceMetrics": "[<proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3da0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3c80>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3bc0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3b60>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3aa0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3a40>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef39e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef39b0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef38c0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3860>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3740>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef37a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef36e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3680>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3650>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3530>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3470>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef33b0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3260>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3230>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef31a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3110>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3020>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2fc0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2ea0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2d50>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2d20>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2c90>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2c00>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2990>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2930>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2870>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2780>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2750>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef26c0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2660>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef25a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2540>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef2480>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef0740>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf5b380>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbedb320>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbea10a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbea3aa0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf87fb0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dc11eb40>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbff2d20>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c4a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c410>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c380>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c290>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c230>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c110>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c080>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c5f0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1c6b0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ca40>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ca70>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ce30>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1cad0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d550>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d1c0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d520>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d3a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d6a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d580>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d0d0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d7f0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d5e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d8b0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d940>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1d9d0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1da60>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1daf0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1db80>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1dc10>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1dca0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1dd30>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ddc0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1de50>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1dee0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1df70>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e000>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e090>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e120>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e1b0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e240>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e2d0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e360>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e3f0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e480>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e510>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e5a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e630>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e6c0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e750>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e7e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e870>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e900>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1e990>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ea20>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1eab0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1eb40>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ebd0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ec60>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ecf0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ed80>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ee10>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1eea0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ef30>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1efc0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f050>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f0e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f170>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f200>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f290>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f320>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f3b0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f440>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f4d0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f560>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f5f0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f680>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f710>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f7a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f830>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f8c0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f950>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1f9e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fa70>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fb00>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fb90>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fc20>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fcb0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fd40>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fdd0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fe60>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1fef0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1ff80>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18050>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf180e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18170>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18200>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18290>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18320>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf183b0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18440>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf184d0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18560>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf185f0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18680>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18710>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf187a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18830>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf188c0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18950>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf189e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18a70>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18b00>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18b90>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18c20>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18cb0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18d40>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18dd0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18e60>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18ef0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf18f80>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19010>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf190a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19130>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf191c0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19250>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf192e0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19370>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19400>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19490>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19520>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf195b0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19640>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf196d0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19760>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf197f0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19880>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19910>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf199a0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19a30>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19ac0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19b50>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19be0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19c70>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19d00>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19d90>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19e20>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19eb0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19f40>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf19fd0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1a060>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1a0f0>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1a180>, <proto.marshal.collections.maps.MapComposite object at 0x7fe5dbf1a210>]",
+     "confusionMatrix": "<proto.marshal.collections.maps.MapComposite object at 0x7fe5dbef3ce0>"
+    }
+   },
+   "fit-preprocessor.preprocessor": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/fit-preprocessor_-988086071445159936/preprocessor",
+    "type": "system.Artifact",
+    "metadata": {
+     "train_end": "2026-11-07 22:45:00",
+     "fitted_on_rows": 89713.0,
+     "format": "joblib",
+     "home_region": "{'DC01': 'Pacific', 'DC02': 'Pacific', 'DC03': 'Mountain', 'DC04': 'Mountain', 'DC05': 'South Central', 'DC06': 'Midwest', 'DC07': 'Southeast', 'DC08': 'Northeast'}"
+    }
+   },
+   "integrate-data.integration_report": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/integrate-data_741296185465110528/integration_report",
+    "type": "system.Metrics",
+    "metadata": {
+     "ids_only_in_shipments": 0.0,
+     "condition_columns": 9.0,
+     "joined_rows": 89713.0,
+     "has_outcome": 1.0,
+     "shipment_duplicate_ids": 0.0,
+     "condition_rows": 89713.0,
+     "joined_columns": 27.0,
+     "shipment_columns": 19.0,
+     "condition_duplicate_ids": 0.0,
+     "ids_only_in_conditions": 0.0,
+     "shipment_rows": 89713.0
+    }
+   },
+   "integrate-data.joined": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/integrate-data_741296185465110528/joined",
+    "type": "system.Dataset",
+    "metadata": {
+     "source_shipments": "gs://ise543-groundlink-370725994330/data/raw/shipment_summary_train.csv",
+     "source_conditions": "gs://ise543-groundlink-370725994330/data/raw/dispatch_conditions_train.csv",
+     "rows": 89713.0,
+     "columns": 27.0
+    }
+   },
+   "clean-and-validate.cleaned": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/clean-and-validate_3623599946982227968/cleaned",
+    "type": "system.Dataset",
+    "metadata": {
+     "rows": 89713.0
+    }
+   },
+   "clean-and-validate.quality_metrics": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/clean-and-validate_3623599946982227968/quality_metrics",
+    "type": "system.Metrics",
+    "metadata": {
+     "rows": 89713.0,
+     "label_matches_timestamps_share": 1.0,
+     "late_rate": 0.17423338869506091,
+     "planned_hours_formula_share": 1.0,
+     "cells_missing": 13854.0,
+     "category_labels_standardised": 2270.0,
+     "promise_equals_dispatch_plus_planned_share": 1.0
+    }
+   },
+   "clean-and-validate.quality_report": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/clean-and-validate_3623599946982227968/quality_report.md",
+    "type": "system.Markdown",
+    "metadata": {}
+   },
+   "engineer-features.features": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/engineer-features_8235285965409615872/features",
+    "type": "system.Dataset",
+    "metadata": {
+     "preprocessor_train_end": "2026-11-07 22:45:00",
+     "nan_cells": 0.0,
+     "features": 38.0,
+     "imputed_snapshot_rows": 9399.0,
+     "rows": 89713.0
+    }
+   },
+   "train-final-model.training_report": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/train-final-model_-5867173317747671040/training_report.md",
+    "type": "system.Markdown",
+    "metadata": {}
+   },
+   "train-final-model.training_metrics": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/train-final-model_-5867173317747671040/training_metrics",
+    "type": "system.Metrics",
+    "metadata": {
+     "blocked_cv.holiday_rows_best_threshold.roc_auc": 0.8107139689344619,
+     "blocked_cv.holiday_rows.accuracy": 0.7656537753222836,
+     "blocked_cv.all.threshold": 0.2597900462322552,
+     "n_features": 38.0,
+     "blocked_cv.holiday_rows_best_threshold.pr_auc": 0.6277473058332876,
+     "blocked_cv.holiday_rows_best_threshold.f1": 0.6031282586027111,
+     "blocked_cv.holiday_rows.precision": 0.533588583362339,
+     "blocked_cv.holiday_rows_best_threshold.threshold": 0.32901423678807695,
+     "blocked_cv.holiday_rows_best_threshold.recall": 0.648721399730821,
+     "fixed_threshold": 0.2974080112642922,
+     "blocked_cv.all.f1": 0.5212084724426687,
+     "blocked_cv.all.recall": 0.6092380525878063,
+     "blocked_cv.all.precision": 0.4554062455167137,
+     "trained_rows": 89713.0,
+     "blocked_cv.holiday_rows.f1": 0.6009408075264603,
+     "blocked_cv.holiday_rows.threshold": 0.2974080112642922,
+     "blocked_cv.holiday_rows.recall": 0.6877523553162853,
+     "hours_model_r2": 0.8830602607777598,
+     "blocked_cv.all.pr_auc": 0.5212691777352307,
+     "blocked_cv.all.roc_auc": 0.8133198510474497,
+     "blocked_cv.holiday_rows_best_threshold.precision": 0.5635229929851909,
+     "blocked_cv.holiday_rows.pr_auc": 0.6277473058332876,
+     "hours_model_rmse": 8.890938205246899,
+     "blocked_cv.holiday_rows.roc_auc": 0.8107139689344619,
+     "blocked_cv.holiday_rows_best_threshold.accuracy": 0.7809622467771639,
+     "blocked_cv.all.accuracy": 0.8049780968198589
+    }
+   },
+   "train-final-model.model": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/train-final-model_-5867173317747671040/model",
+    "type": "system.Model",
+    "metadata": {
+     "fixed_threshold": 0.2974080112642922,
+     "train_end": "2026-11-07 22:45:00",
+     "framework": "groundlink.predictor (numpy/scipy + scikit-learn + lightgbm)",
+     "files": "preprocessor.joblib, model.joblib, metadata.json"
+    }
+   },
+   "deploy-and-smoke-test.smoke_test": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/deploy-and-smoke-test_-3561330308533977088/smoke_test.md",
+    "type": "system.Markdown",
+    "metadata": {}
+   },
+   "deploy-and-smoke-test.endpoint": {
+    "uri": "https://us-central1-aiplatform.googleapis.com/v1/projects/370725994330/locations/us-central1/endpoints/9065284804768956416",
+    "type": "system.Artifact",
+    "metadata": {
+     "resourceName": "projects/370725994330/locations/us-central1/endpoints/9065284804768956416",
+     "deployed_model": "projects/370725994330/locations/us-central1/models/6169571399439482880@1",
+     "machine_type": "n1-standard-2"
+    }
+   },
+   "register-model.vertex_model": {
+    "uri": "https://us-central1-aiplatform.googleapis.com/v1/projects/370725994330/locations/us-central1/models/6169571399439482880@1",
+    "type": "system.Artifact",
+    "metadata": {
+     "artifact_uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/train-final-model_-5867173317747671040/model",
+     "resourceName": "projects/370725994330/locations/us-central1/models/6169571399439482880@1",
+     "version": "1"
+    }
+   }
+  }
+ },
+ "inference_run": {
+  "name": "groundlink-late-delivery-batch-inference-20261203135254",
+  "resource_name": "projects/370725994330/locations/us-central1/pipelineJobs/groundlink-late-delivery-batch-inference-20261203135254",
+  "state": "PIPELINE_STATE_SUCCEEDED",
+  "create_time": "2026-12-03 13:52:55.037260+00:00",
+  "start_time": "2026-12-03 13:52:55.740239+00:00",
+  "end_time": "2026-12-03 14:00:42.307679+00:00",
+  "minutes": 7.8,
+  "console": "https://console.cloud.google.com/vertex-ai/locations/us-central1/pipelines/runs/groundlink-late-delivery-batch-inference-20261203135254?project=famous-smithy-516610-j1",
+  "tasks": [
+   {
+    "task": "engineer-features",
+    "state": "SUCCEEDED",
+    "seconds": 102.501894
+   },
+   {
+    "task": "batch-predict",
+    "state": "SUCCEEDED",
+    "seconds": 31.442885
+   },
+   {
+    "task": "integrate-data",
+    "state": "SUCCEEDED",
+    "seconds": 194.346597
+   },
+   {
+    "task": "resolve-registered-model",
+    "state": "SUCCEEDED",
+    "seconds": 31.334303
+   },
+   {
+    "task": "clean-and-validate",
+    "state": "SUCCEEDED",
+    "seconds": 31.35729
+   },
+   {
+    "task": "export-predictions",
+    "state": "SUCCEEDED",
+    "seconds": 102.906821
+   }
+  ],
+  "artifacts": {
+   "engineer-features.features": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/engineer-features_-6243223886633107456/features",
+    "type": "system.Dataset",
+    "metadata": {
+     "preprocessor_train_end": "2026-11-07 22:45:00",
+     "nan_cells": 0.0,
+     "features": 38.0,
+     "imputed_snapshot_rows": 1075.0,
+     "rows": 10001.0
+    }
+   },
+   "batch-predict.scored": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/batch-predict_-3937380877419413504/scored",
+    "type": "system.Dataset",
+    "metadata": {
+     "policy": "expected_f1",
+     "model_train_end": "2026-11-07 22:45:00",
+     "threshold": 0.29053117273679174
+    }
+   },
+   "batch-predict.scoring_summary": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/batch-predict_-3937380877419413504/scoring_summary",
+    "type": "system.Metrics",
+    "metadata": {
+     "predicted_late": 3175.0,
+     "fixed_threshold_in_bundle": 0.2974080112642922,
+     "mean_probability": 0.24545345236033356,
+     "predicted_late_share": 0.3174682531746825,
+     "threshold": 0.29053117273679174,
+     "rows": 10001.0,
+     "expected_f1_at_threshold": 0.5809052693008799
+    }
+   },
+   "integrate-data.integration_report": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/integrate-data_-1631537868205719552/integration_report",
+    "type": "system.Metrics",
+    "metadata": {
+     "condition_duplicate_ids": 0.0,
+     "condition_columns": 9.0,
+     "joined_rows": 10001.0,
+     "has_outcome": 0.0,
+     "ids_only_in_conditions": 0.0,
+     "condition_rows": 10001.0,
+     "joined_columns": 25.0,
+     "ids_only_in_shipments": 0.0,
+     "shipment_duplicate_ids": 0.0,
+     "shipment_columns": 17.0,
+     "shipment_rows": 10001.0
+    }
+   },
+   "integrate-data.joined": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/integrate-data_-1631537868205719552/joined",
+    "type": "system.Dataset",
+    "metadata": {
+     "source_shipments": "gs://ise543-groundlink-370725994330/data/raw/shipment_summary_predict.csv",
+     "source_conditions": "gs://ise543-groundlink-370725994330/data/raw/dispatch_conditions_predict.csv",
+     "rows": 10001.0,
+     "columns": 25.0
+    }
+   },
+   "resolve-registered-model.model": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/resolve-registered-model_1827226645614821376/model",
+    "type": "system.Model",
+    "metadata": {
+     "source_artifact_uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/train-final-model_-5867173317747671040/model",
+     "resourceName": "projects/370725994330/locations/us-central1/models/6169571399439482880@1",
+     "version": "1"
+    }
+   },
+   "resolve-registered-model.preprocessor": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/resolve-registered-model_1827226645614821376/preprocessor",
+    "type": "system.Artifact",
+    "metadata": {
+     "from_model": "projects/370725994330/locations/us-central1/models/6169571399439482880@1",
+     "refit": "no - produced by the training pipeline"
+    }
+   },
+   "clean-and-validate.cleaned": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/clean-and-validate_2980148150221668352/cleaned",
+    "type": "system.Dataset",
+    "metadata": {
+     "rows": 10001.0
+    }
+   },
+   "clean-and-validate.quality_metrics": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/clean-and-validate_2980148150221668352/quality_metrics",
+    "type": "system.Metrics",
+    "metadata": {
+     "rows": 10001.0,
+     "planned_hours_formula_share": 1.0,
+     "cells_missing": 1546.0,
+     "category_labels_standardised": 227.0,
+     "promise_equals_dispatch_plus_planned_share": 1.0
+    }
+   },
+   "clean-and-validate.quality_report": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/clean-and-validate_2980148150221668352/quality_report.md",
+    "type": "system.Markdown",
+    "metadata": {}
+   },
+   "export-predictions.output_checks": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/export-predictions_7591834168649056256/output_checks",
+    "type": "system.Metrics",
+    "metadata": {
+     "one_prediction_per_shipment": 1.0,
+     "missing_predictions": 0.0,
+     "input_shipments": 10001.0,
+     "rows": 10001.0,
+     "columns": "ShipmentID,LateDeliveryPrediction",
+     "values_are_binary": 1.0,
+     "predicted_on_time": 6826.0,
+     "predicted_late": 3175.0
+    }
+   },
+   "export-predictions.predictions": {
+    "uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-batch-inference-20261203135254/export-predictions_7591834168649056256/predictions",
+    "type": "system.Dataset",
+    "metadata": {
+     "copied_to": "gs://ise543-groundlink-370725994330/predictions/late_delivery_predictions.csv",
+     "format": "csv",
+     "columns": "ShipmentID,LateDeliveryPrediction"
+    }
+   }
+  }
+ },
+ "model": {
+  "resource_name": "projects/370725994330/locations/us-central1/models/6169571399439482880",
+  "versioned": "projects/370725994330/locations/us-central1/models/6169571399439482880@1",
+  "version_id": "1",
+  "display_name": "groundlink-late-delivery",
+  "artifact_uri": "gs://ise543-groundlink-370725994330/pipeline_root/370725994330/groundlink-late-delivery-training-20261203131727/train-final-model_-5867173317747671040/model",
+  "container": "us-central1-docker.pkg.dev/famous-smithy-516610-j1/groundlink/late-delivery:1.0.0",
+  "create_time": "2026-12-03 13:49:46.303545+00:00",
+  "versions": [
+   "1"
+  ],
+  "files": [
+   {
+    "name": "",
+    "bytes": 0
+   },
+   {
+    "name": "blocked_cv_predictions.parquet",
+    "bytes": 4275820
+   },
+   {
+    "name": "delay_hours_coefficients.csv",
+    "bytes": 3494
+   },
+   {
+    "name": "metadata.json",
+    "bytes": 4182
+   },
+   {
+    "name": "model.joblib",
+    "bytes": 623146
+   },
+   {
+    "name": "preprocessor.joblib",
+    "bytes": 439737
+   },
+   {
+    "name": "training_diagnostics.json",
+    "bytes": 15970
+   }
+  ]
+ },
+ "bundle_metadata": {
+  "model_name": "groundlink-late-delivery",
+  "trained_rows": 89713,
+  "train_start": "2025-01-01 14:00:00",
+  "train_end": "2026-11-07 22:45:00",
+  "features": [
+   "OriginDCID",
+   "DestinationRegion",
+   "DestinationType",
+   "RouteID",
+   "CarrierID",
+   "CarrierType",
+   "ServiceLevel",
+   "ProductCategory",
+   "ForecastWeatherSeverity",
+   "PackageCount",
+   "ShipmentWeightKg",
+   "ShipmentVolumeM3",
+   "DistanceKm",
+   "PlannedTransferCount",
+   "PlannedTransitHours",
+   "DCUtilizationPct",
+   "DCBacklogShipments",
+   "CarrierCapacityUtilizationPct",
+   "RouteTrafficIndex",
+   "ForecastPrecipitationMm",
+   "ForecastTemperatureC",
+   "HolidayDemandPeriod",
+   "dispatch_hour",
+   "dispatch_dow",
+   "plan_raw_hours",
+   "round_slack_hours",
+   "plan_kmh",
+   "log_weight",
+   "log_volume",
+   "weight_per_pkg",
+   "density",
+   "dist_x_traffic",
+   "dc_pressure",
+   "sev_rank",
+   "freezing_precip",
+   "promised_dow",
+   "promised_hour",
+   "flags_missing"
+  ],
+  "stack": {
+   "delay_hours": 0.5784393322456962,
+   "logistic": 0.28845911801212676,
+   "boosted": 0.18434356301006896,
+   "intercept": -0.014383104929633614,
+   "band_offsets": [
+    0.002335989512286161,
+    -0.050588152694706755,
+    -0.43439075576926495
+   ],
+   "delay_hours_slope_by_band": [
+    -0.05476904594930367,
+    -0.0643076131836357,
+    -0.22824066698303605
+   ]
+  },
+  "fixed_threshold": 0.2974080112642922,
+  "batch_decision_policy": "expected_f1",
+  "delay_hours_model": {
+   "noise": {
+    "b1": 0.39175666383855523,
+    "p0": -4.9999816132432136,
+    "c": 0.09498234516952814,
+    "theta": 2.7006901507639536,
+    "train_logloss": 0.36777282953835233
+   },
+   "train_r2": 0.8830602607777598,
+   "train_rmse_hours": 8.890938205246899,
+   "n_terms": 97
+  },
+  "chronological_validation": {
+   "holiday_backtest": {
+    "f1": 0.5957446808510638,
+    "precision": 0.5085812356979404,
+    "recall": 0.7189648200566114,
+    "accuracy": 0.753549177816362,
+    "roc_auc": 0.8086786874633028,
+    "pr_auc": 0.6149232489637677,
+    "threshold": 0.30826211678805054,
+    "n": 9791
+   },
+   "recent_holdout": {
+    "f1": 0.5295418641390206,
+    "precision": 0.44932975871313674,
+    "recall": 0.6446153846153846,
+    "accuracy": 0.7990010799136069,
+    "roc_auc": 0.8190576041509244,
+    "pr_auc": 0.5113672488181673,
+    "threshold": 0.2635082777999738,
+    "n": 7408
+   }
+  },
+  "blocked_cv": {
+   "all": {
+    "precision": 0.4554062455167137,
+    "recall": 0.6092380525878063,
+    "f1": 0.5212084724426687,
+    "accuracy": 0.8049780968198589,
+    "flagged_share": 0.23308773533378663,
+    "roc_auc": 0.8133198510474497,
+    "pr_auc": 0.5212691777352307,
+    "threshold": 0.2597900462322552,
+    "n": 89713,
+    "late_rate": 0.17423338869506091,
+    "best_f1_any_threshold": 0.5226203193117187,
+    "f1_at_0_5": 0.39073023750443103,
+    "mean_probability": 0.17428346468595426
+   },
+   "holiday_rows": {
+    "precision": 0.533588583362339,
+    "recall": 0.6877523553162853,
+    "f1": 0.6009408075264603,
+    "accuracy": 0.7656537753222836,
+    "flagged_share": 0.33068600368324125,
+    "roc_auc": 0.8107139689344619,
+    "pr_auc": 0.6277473058332876,
+    "threshold": 0.2974080112642922,
+    "n": 8688,
+    "late_rate": 0.256560773480663,
+    "best_f1_any_threshold": 0.6031282586027111,
+    "f1_at_0_5": 0.5304910955207771,
+    "mean_probability": 0.2589271929517429
+   },
+   "holiday_rows_best_threshold": {
+    "precision": 0.5635229929851909,
+    "recall": 0.648721399730821,
+    "f1": 0.6031282586027111,
+    "accuracy": 0.7809622467771639,
+    "flagged_share": 0.2953499079189687,
+    "roc_auc": 0.8107139689344619,
+    "pr_auc": 0.6277473058332876,
+    "threshold": 0.32901423678807695,
+    "n": 8688,
+    "late_rate": 0.256560773480663,
+    "best_f1_any_threshold": 0.6031282586027111,
+    "f1_at_0_5": 0.5304910955207771,
+    "mean_probability": 0.2589271929517429
+   }
+  },
+  "python": "3.12.16",
+  "libraries": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "joblib": "1.6.0"
+  }
+ },
+ "stack": {
+  "delay_hours": 0.5784393322456962,
+  "logistic": 0.28845911801212676,
+  "boosted": 0.18434356301006896,
+  "intercept": -0.014383104929633614,
+  "band_offsets": [
+   0.002335989512286161,
+   -0.050588152694706755,
+   -0.43439075576926495
+  ],
+  "delay_hours_slope_by_band": [
+   -0.05476904594930367,
+   -0.0643076131836357,
+   -0.22824066698303605
+  ]
+ },
+ "noise": {
+  "b1": 0.39175666383855523,
+  "p0": -4.9999816132432136,
+  "c": 0.09498234516952814,
+  "theta": 2.7006901507639536,
+  "train_logloss": 0.36777282953835233
+ },
+ "fixed_threshold": 0.2974080112642922,
+ "endpoint": {
+  "resource_name": "projects/370725994330/locations/us-central1/endpoints/9065284804768956416",
+  "id": "9065284804768956416",
+  "display_name": "groundlink-late-delivery-endpoint",
+  "predict_uri": "https://us-central1-aiplatform.googleapis.com/v1/projects/370725994330/locations/us-central1/endpoints/9065284804768956416:predict",
+  "deployed_models": [
+   {
+    "id": "6215058195480576000",
+    "model": "projects/370725994330/locations/us-central1/models/6169571399439482880",
+    "model_version_id": "1",
+    "machine_type": "n1-standard-2",
+    "display_name": "late-delivery",
+    "create_time": "2026-12-03 13:55:30.645698+00:00"
+   }
+  ]
+ },
+ "batch": {
+  "uri": "gs://ise543-groundlink-370725994330/predictions/late_delivery_predictions.csv",
+  "rows": 10001,
+  "columns": [
+   "ShipmentID",
+   "LateDeliveryPrediction"
+  ],
+  "unique_ids": 10001,
+  "predicted_late": 3175,
+  "predicted_late_share": 0.3174682531746825,
+  "head": [
+   {
+    "ShipmentID": "SHP0002892",
+    "LateDeliveryPrediction": 0
+   },
+   {
+    "ShipmentID": "SHP0085403",
+    "LateDeliveryPrediction": 0
+   },
+   {
+    "ShipmentID": "SHP0025911",
+    "LateDeliveryPrediction": 0
+   },
+   {
+    "ShipmentID": "SHP0032078",
+    "LateDeliveryPrediction": 0
+   },
+   {
+    "ShipmentID": "SHP0066524",
+    "LateDeliveryPrediction": 0
+   },
+   {
+    "ShipmentID": "SHP0092270",
+    "LateDeliveryPrediction": 0
+   },
+   {
+    "ShipmentID": "SHP0032733",
+    "LateDeliveryPrediction": 0
+   },
+   {
+    "ShipmentID": "SHP0034932",
+    "LateDeliveryPrediction": 0
+   }
+  ]
+ },
+ "online_demo": {
+  "endpoint": "projects/370725994330/locations/us-central1/endpoints/9065284804768956416",
+  "deployed_model_id": "6215058195480576000",
+  "model_version_id": "1",
+  "n_instances": 5,
+  "request": "{\n \"instances\": [\n  {\n   \"ShipmentID\": \"SHP0002892\",\n   \"ScheduledDispatchDateTime\": \"2026-11-08 20:00:00+00:00\",\n   \"OriginDCID\": \"DC05\",\n   \"DestinationRegion\": \"Midwest\",\n   \"DestinationType\": \"Urban\",\n   \"RouteID\": \"RT-DC05-MW\",\n   \"CarrierID\": \"CR07\",\n   \"CarrierType\": \"Regional\",\n   \"ServiceLevel\": \"Standard\",\n   \"ProductCategory\": \"Apparel\",\n   \"PackageCount\": 1,\n   \"ShipmentWeightKg\": 2.48,\n   \"ShipmentVolumeM3\": 0.0266,\n   \"DistanceKm\": 1746.6,\n   \"PlannedTransferCount\": 1,\n   \"PlannedTransitHours\": 48,\n   \"PromisedDeliveryDateTime\": \"2026-11-10 20:00:00+00:00\",\n   \"DCUtilizationPct\": null,\n   \"DCBacklogShipments\": 54,\n   \"CarrierCapacityUtilizationPct\": 59.3,\n   \"RouteTrafficIndex\": 0.903,\n   \"ForecastPrecipitationMm\": 0.0,\n   \"ForecastTemperatureC\": 9.8,\n   \"ForecastWeatherSeverity\": \"Low\",\n   \"HolidayDemandPeriod\": 0\n  },\n  \"... 4 more shipments ...\"\n ]\n}",
+  "response": "{\n \"predictions\": [\n  {\n   \"threshold\": 0.297408,\n   \"ShipmentID\": \"SHP0002892\",\n   \"LateDeliveryPrediction\": 0.0,\n   \"expected_transit_hours\": 39.401,\n   \"late_probability\": 0.121234\n  },\n  {\n   \"late_probability\": 0.202938,\n   \"expected_transit_hours\": 20.76,\n   \"LateDeliveryPrediction\": 0.0,\n   \"ShipmentID\": \"SHP0085403\",\n   \"threshold\": 0.297408\n  },\n  {\n   \"late_probability\": 0.032929,\n   \"expected_transit_hours\": 34.598,\n   \"LateDeliveryPrediction\": 0.0,\n   \"ShipmentID\": \"SHP0025911\",\n   \"threshold\": 0.297408\n  },\n  {\n   \"late_probability\": 0.950084,\n   \"expected_transit_hours\": 21.567,\n   \"LateDeliveryPrediction\": 1.0,\n   \"ShipmentID\": \"SHP0098742\",\n   \"threshold\": 0.297408\n  },\n  {\n   \"threshold\": 0.297408,\n   \"ShipmentID\": \"SHP0019006\",\n   \"LateDeliveryPrediction\": 1.0,\n   \"expected_transit_hours\": 47.653,\n   \"late_probability\": 0.450085\n  }\n ],\n \"deployedModelId\": \"6215058195480576000\"\n}",
+  "rows": [
+   {
+    "ShipmentID": "SHP0002892",
+    "late_probability": 0.121234,
+    "LateDeliveryPrediction": 0,
+    "expected_transit_hours": 39.401,
+    "threshold": 0.297408,
+    "batch_file_prediction": 0
+   },
+   {
+    "ShipmentID": "SHP0085403",
+    "late_probability": 0.202938,
+    "LateDeliveryPrediction": 0,
+    "expected_transit_hours": 20.76,
+    "threshold": 0.297408,
+    "batch_file_prediction": 0
+   },
+   {
+    "ShipmentID": "SHP0025911",
+    "late_probability": 0.032929,
+    "LateDeliveryPrediction": 0,
+    "expected_transit_hours": 34.598,
+    "threshold": 0.297408,
+    "batch_file_prediction": 0
+   },
+   {
+    "ShipmentID": "SHP0098742",
+    "late_probability": 0.950084,
+    "LateDeliveryPrediction": 1,
+    "expected_transit_hours": 21.567,
+    "threshold": 0.297408,
+    "batch_file_prediction": 1
+   },
+   {
+    "ShipmentID": "SHP0019006",
+    "late_probability": 0.450085,
+    "LateDeliveryPrediction": 1,
+    "expected_transit_hours": 47.653,
+    "threshold": 0.297408,
+    "batch_file_prediction": 1
+   }
+  ]
+ }
+}
