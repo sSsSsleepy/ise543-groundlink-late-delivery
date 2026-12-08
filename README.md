@@ -266,6 +266,8 @@ Training:
 | 7 | Register model | cloud only | Uploads the bundle to Vertex AI Model Registry |
 | 8 | Deploy endpoint and smoke test | cloud only | Deploys the model to an online endpoint and sends five real records through it |
 
+The team-set 0.45 F1 gate is above the holdout baselines (0.30 for flagging all shipments; 0.40 at a 0.5 cutoff) and 7 standard deviations below the model’s holdout F1 of 0.53. It stops runs below 0.45; it does not rank models.
+
 Batch inference: load the registered model (locally: read `out/local/model`), then `integrate_data`, `clean_and_validate`, `engineer_features` with the stored preprocessor, `steps.batch_predict`, `steps.export_predictions`.
 
 The model (`src/groundlink/predictor.py`, `model.py`):
